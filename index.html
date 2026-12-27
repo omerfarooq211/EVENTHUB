@@ -6,49 +6,61 @@
   <title>EventHub — Great Moments Start With One Ticket</title>
   <style>
     :root {
-      --bg: #f3f5fb;
+      --bg: #f6f8fb;
       --card: #ffffff;
-      --card-2: #f8fafc;
-      --text: #17153b;
-      --muted: #4b4a6a;
-      --pri: #4f46e5;
-      --pri-soft: #eef2ff;
-      --yellow: #fde047;
-      --yellow-hover: #facc15;
+      --card-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --pri: #0d9488;
+      --pri-2: #2563eb;
+      --pri-grad: linear-gradient(135deg, #0d9488, #2563eb);
+      --pri-soft: #f0fdfa;
+      --paid: #2563eb;
+      --paid-soft: #eff6ff;
       --green: #059669;
       --green-soft: #ecfdf5;
       --amber: #b45309;
       --amber-soft: #fffbeb;
       --red: #dc2626;
       --red-soft: #fef2f2;
-      --border: #17153b;
-      --shadow-col: #4f46e5;
+      --border: #e2e8f0;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 18px 36px rgba(15, 23, 42, 0.1);
     }
 
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --card: #17203a;
-      --card-2: #10172b;
+      --bg: #070b14;
+      --card: #101726;
+      --card-2: #172136;
       --text: #f1f5f9;
-      --muted: #cbd5e1;
-      --pri: #818cf8;
-      --pri-soft: rgba(129, 140, 248, 0.18);
-      --green-soft: rgba(16, 185, 129, 0.18);
-      --amber-soft: rgba(245, 158, 11, 0.18);
-      --red-soft: rgba(239, 68, 68, 0.18);
-      --border: #e2e8f0;
-      --shadow-col: #6366f1;
+      --muted: #94a3b8;
+      --pri: #2dd4bf;
+      --pri-2: #60a5fa;
+      --pri-grad: linear-gradient(135deg, #14b8a6, #3b82f6);
+      --pri-soft: rgba(45, 212, 191, 0.12);
+      --paid: #60a5fa;
+      --paid-soft: rgba(59, 130, 246, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --border: rgba(148, 163, 184, 0.18);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 18px 42px rgba(20, 184, 166, 0.16);
       color-scheme: dark;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font: 15px/1.55 "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      font: 15px/1.55 "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* ============ LANDING / WELCOME SCREEN ============ */
@@ -57,54 +69,71 @@
       display: grid;
       place-items: center;
       background:
-        radial-gradient(circle at 18% 20%, rgba(79, 70, 229, 0.42), transparent 46%),
-        radial-gradient(circle at 82% 80%, rgba(253, 224, 71, 0.14), transparent 42%),
-        #17153b;
+        radial-gradient(circle at 15% 22%, rgba(20, 184, 166, 0.32), transparent 45%),
+        radial-gradient(circle at 85% 18%, rgba(59, 130, 246, 0.34), transparent 44%),
+        radial-gradient(circle at 60% 88%, rgba(14, 165, 233, 0.22), transparent 45%),
+        linear-gradient(145deg, #060b16 0%, #0b1325 55%, #07111d 100%);
       color: #ffffff;
       text-align: center;
       padding: 28px 20px;
       position: relative;
+      overflow: hidden;
+    }
+
+    #landingView::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.8), transparent 72%);
+      pointer-events: none;
     }
 
     .landing-top {
       position: fixed;
-      top: 18px;
-      inset-inline: 20px;
+      top: 20px;
+      inset-inline: 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       max-width: 1120px;
       margin: 0 auto;
       gap: 10px;
+      z-index: 2;
     }
 
     .landing-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.3px;
+      font-size: 1.12rem;
+      letter-spacing: -0.2px;
     }
 
     .landing-badge {
       width: 38px;
       height: 38px;
-      border-radius: 10px;
-      background: var(--yellow);
-      color: #17153b;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #14b8a6, #3b82f6);
+      color: #fff;
       display: grid;
       place-items: center;
-      font-weight: 900;
-      border: 2px solid #0b1120;
-      box-shadow: 3px 3px 0 #4f46e5;
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 24px rgba(20, 184, 166, 0.4);
     }
 
     .landing-card {
-      max-width: 740px;
-      padding: 36px 24px;
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      padding: 40px 28px;
       display: grid;
-      gap: 20px;
+      gap: 22px;
       justify-items: center;
     }
 
@@ -114,92 +143,99 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1.5px solid rgba(255, 255, 255, 0.25);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: #fde047;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: #5eead4;
     }
 
     .landing-card h1 {
-      font-size: clamp(2.3rem, 6.8vw, 4.3rem);
-      line-height: 1.1;
-      font-weight: 900;
-      letter-spacing: -0.5px;
+      font-size: clamp(2.4rem, 6.5vw, 4.4rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -1.4px;
+      background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .landing-card p {
-      font-size: clamp(1rem, 2.2vw, 1.18rem);
-      color: rgba(255, 255, 255, 0.84);
+      font-size: clamp(1rem, 2.1vw, 1.16rem);
+      color: rgba(226, 232, 240, 0.82);
       max-width: 580px;
+      line-height: 1.65;
     }
 
     .landing-features {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .lf-chip {
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 500;
+      color: #e2e8f0;
     }
 
     .open-btn {
-      margin-top: 6px;
+      margin-top: 8px;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: var(--yellow);
-      color: #17153b;
-      padding: 15px 32px;
-      border: 2.5px solid #0b1120;
-      border-radius: 10px;
-      font-size: 1.08rem;
-      font-weight: 900;
+      background: linear-gradient(135deg, #14b8a6, #2563eb);
+      color: #ffffff;
+      padding: 15px 34px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      font-size: 1.02rem;
+      font-weight: 700;
       cursor: pointer;
       font-family: inherit;
-      box-shadow: 6px 6px 0 #4f46e5;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      box-shadow: 0 14px 36px rgba(20, 184, 166, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
 
     .open-btn:hover {
-      background: var(--yellow-hover);
-      transform: translate(-2px, -2px);
-      box-shadow: 8px 8px 0 #4f46e5;
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 20px 44px rgba(37, 99, 235, 0.42);
     }
 
-    .open-btn:active {
-      transform: translate(3px, 3px);
-      box-shadow: 2px 2px 0 #4f46e5;
-    }
+    .open-btn:active { transform: translateY(0); }
 
     .landing-lang {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      border-radius: 8px;
-      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 7px 12px;
       font: inherit;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 600;
       min-height: 40px;
       cursor: pointer;
+      backdrop-filter: blur(8px);
     }
-    .landing-lang option { color: #17153b; background: #fff; }
+    .landing-lang option { color: #0f172a; background: #fff; }
 
     /* ============ MAIN HOME APP ============ */
     #appView {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 22px 20px 56px;
       display: grid;
-      gap: 20px;
+      gap: 22px;
     }
 
     header.app-head {
@@ -208,93 +244,118 @@
       gap: 10px;
       align-items: center;
       background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 6px 6px 0 var(--shadow-col);
-      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 13px 18px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      backdrop-filter: blur(12px);
     }
 
     .head-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       margin-inline-end: auto;
       cursor: pointer;
     }
 
     .head-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--yellow);
-      color: #17153b;
-      border: 2px solid var(--border);
-      font-weight: 900;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--pri-grad);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
       display: grid;
       place-items: center;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28);
     }
 
     .head-brand h1 {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--pri);
-      line-height: 1.1;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+      line-height: 1.15;
     }
 
     .head-brand small {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--muted);
-      font-weight: 700;
+      font-weight: 500;
     }
 
     input, select, button {
       font: inherit;
-      font-size: 15px;
-      min-height: 42px;
-      padding: 6px 12px;
-      border: 2px solid var(--border);
-      border-radius: 9px;
+      font-size: 14.5px;
+      min-height: 40px;
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
       background: var(--card);
       color: var(--text);
+      transition: all 0.16s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--pri);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
     }
 
     button {
       cursor: pointer;
-      font-weight: 800;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      font-weight: 600;
     }
 
-    button:hover:not(:disabled) { transform: translate(-1px, -1px); }
-    button:active:not(:disabled) { transform: translate(1px, 1px); }
+    button:hover:not(:disabled) {
+      background: var(--card-2);
+    }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .pri {
-      background: var(--yellow);
-      color: #17153b;
-      border-color: #17153b;
-      box-shadow: 3px 3px 0 #17153b;
+      background: var(--pri-grad);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.25);
     }
-    [data-theme="dark"] .pri { box-shadow: 3px 3px 0 #6366f1; }
-    .pri:hover:not(:disabled) { background: var(--yellow-hover); }
+    .pri:hover:not(:disabled) {
+      background: var(--pri-grad);
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+    }
 
     .btn-green {
       background: var(--green);
       color: #fff;
-      border-color: var(--border);
-      box-shadow: 3px 3px 0 var(--border);
+      border-color: transparent;
+    }
+    .btn-green:hover:not(:disabled) {
+      background: var(--green);
+      filter: brightness(1.06);
     }
 
     .btn-danger {
       color: var(--red);
-      border-color: var(--red);
+      border-color: transparent;
       background: var(--red-soft);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--red-soft);
+      filter: brightness(0.95);
     }
 
     .btn-sm {
       min-height: 36px;
-      padding: 4px 10px;
+      padding: 5px 12px;
       font-size: 13.5px;
+      border-radius: 9px;
     }
 
     /* Stats Bar */
@@ -306,25 +367,40 @@
 
     .stat-box {
       background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 15px;
-      box-shadow: 5px 5px 0 var(--shadow-col);
-      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
       display: grid;
-      gap: 2px;
+      gap: 4px;
+      position: relative;
+      overflow: hidden;
     }
 
+    .stat-box::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline-start: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+    }
+    .stat-box.accent-pri::after { background: var(--pri-grad); }
+    .stat-box.accent-rev::after { background: linear-gradient(90deg, #059669, #10b981); }
+
     .stat-box small {
-      font-size: 0.76rem;
-      font-weight: 800;
+      font-size: 0.74rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.55px;
       color: var(--muted);
     }
 
     .stat-box strong {
-      font-size: 1.7rem;
-      font-weight: 900;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
       font-variant-numeric: tabular-nums;
       line-height: 1.15;
     }
@@ -341,39 +417,46 @@
     }
 
     .toolbar .search {
-      flex: 1 1 230px;
+      flex: 1 1 250px;
     }
 
     .pill-group {
       display: inline-flex;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
+      background: var(--card);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
 
     .pill {
-      min-height: 38px;
+      min-height: 34px;
       padding: 4px 13px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      background: var(--card);
-      color: var(--text);
-      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: transparent;
+      color: var(--muted);
+      border: none;
     }
-
+    .pill:hover:not(:disabled) {
+      background: var(--card-2);
+      color: var(--text);
+    }
     .pill.active {
-      background: var(--pri);
+      background: var(--pri-grad);
       color: #fff;
-      box-shadow: 3px 3px 0 var(--border);
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.28);
     }
 
     .demo-note {
       background: var(--amber-soft);
       color: var(--amber);
-      border: 2px solid var(--amber);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-weight: 800;
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 600;
       font-size: 0.86rem;
       display: flex;
       align-items: center;
@@ -389,14 +472,15 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding-bottom: 6px;
-      border-bottom: 3px dashed var(--pri);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
       margin-top: 6px;
     }
 
     .sec-head h2 {
-      font-size: 1.28rem;
-      font-weight: 900;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -405,11 +489,10 @@
     .sec-count {
       padding: 3px 11px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 900;
-      border: 2px solid var(--border);
-      background: var(--pri-soft);
-      color: var(--pri);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--paid-soft);
+      color: var(--paid);
     }
 
     .sec-count.free {
@@ -417,35 +500,43 @@
       color: var(--green);
     }
 
-    /* Neo-brutalist Ticket Grid */
+    /* Modern Glass/Clean Cards */
     .grid {
       display: grid;
       gap: 18px;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
     }
 
     .tk {
       background: var(--card);
       border-radius: 18px;
-      border: 2px solid var(--border);
-      box-shadow: 6px 6px 0 var(--shadow-col);
-      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px;
       display: grid;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tk::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+    }
+    .tk.free-card::before {
+      background: linear-gradient(90deg, #059669, #14b8a6);
     }
 
     .tk:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 8px 8px 0 var(--shadow-col);
-    }
-
-    .tk.free-card {
-      box-shadow: 6px 6px 0 var(--green);
-    }
-    .tk.free-card:hover {
-      box-shadow: 8px 8px 0 var(--green);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(13, 148, 136, 0.38);
     }
 
     .tk-top {
@@ -459,55 +550,63 @@
     .tag {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
+      gap: 5px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.74rem;
-      font-weight: 900;
-      border: 1.5px solid var(--border);
-      background: var(--pri-soft);
-      color: var(--pri);
+      font-weight: 700;
+      background: var(--card-2);
+      color: var(--muted);
     }
 
-    .tag.paid { background: var(--yellow); color: #17153b; }
+    .tag.paid { background: var(--paid-soft); color: var(--paid); }
     .tag.free { background: var(--green-soft); color: var(--green); }
     .tag.ok { background: var(--green-soft); color: var(--green); }
     .tag.full { background: var(--red-soft); color: var(--red); }
 
     .tk h3 {
-      font-size: 1.12rem;
-      font-weight: 900;
-      line-height: 1.25;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      line-height: 1.3;
     }
 
     .tk-meta {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--muted);
       display: grid;
-      gap: 2px;
+      gap: 4px;
+      background: var(--card-2);
+      padding: 10px 12px;
+      border-radius: 12px;
     }
 
     progress {
       width: 100%;
-      height: 12px;
-      accent-color: var(--pri);
+      height: 7px;
+      border: none;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--card-2);
+      accent-color: #2563eb;
     }
-    .tk.free-card progress { accent-color: var(--green); }
+    .tk.free-card progress { accent-color: #059669; }
 
     .cut {
-      border-top: 3px dashed var(--pri);
-      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
       display: flex;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
     }
-    .tk.free-card .cut { border-top-color: var(--green); }
 
     .price-big {
-      font-size: 1.15rem;
-      font-weight: 900;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      font-variant-numeric: tabular-nums;
     }
 
     .card-btns {
@@ -519,12 +618,12 @@
 
     .empty-box {
       background: var(--card);
-      border: 2px dashed var(--border);
-      border-radius: 14px;
-      padding: 26px;
+      border: 1.5px dashed var(--border);
+      border-radius: 16px;
+      padding: 32px;
       text-align: center;
       color: var(--muted);
-      font-weight: 700;
+      font-weight: 500;
     }
 
     /* Dialog Modal */
@@ -537,52 +636,53 @@
       padding: 8px;
     }
     dialog::backdrop {
-      background: rgba(11, 17, 32, 0.72);
-      backdrop-filter: blur(4px);
+      background: rgba(7, 11, 20, 0.68);
+      backdrop-filter: blur(6px);
     }
     dialog form {
       display: grid;
-      gap: 10px;
+      gap: 11px;
     }
     .dlg-card {
       background: var(--card);
-      border: 2.5px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 8px 8px 0 var(--shadow-col);
-      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.28);
+      padding: 22px;
       display: grid;
-      gap: 12px;
+      gap: 13px;
     }
     .dlg-card.pass-card {
-      background: #17153b;
+      background: linear-gradient(155deg, #081221 0%, #0f1f36 55%, #0a1f24 100%);
       color: #fff;
-      border-color: #fde047;
-      box-shadow: 8px 8px 0 #4f46e5;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.48);
     }
     .dlg-card.pass-card .cut {
-      border-top-color: #fde047;
+      border-top: 1px dashed rgba(255, 255, 255, 0.22);
     }
 
     .qr-wrap {
       display: grid;
       justify-items: center;
-      gap: 8px;
-      padding: 12px;
+      gap: 9px;
+      padding: 14px;
       background: #ffffff;
-      color: #17153b;
-      border: 2px solid #17153b;
-      border-radius: 14px;
+      color: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 16px;
       position: relative;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
     }
 
     .qr-grid {
-      width: 148px;
-      height: 148px;
+      width: 150px;
+      height: 150px;
       display: grid;
       gap: 2px;
     }
     .qr-cell {
-      background: #17153b;
+      background: #0f172a;
       border-radius: 1.5px;
     }
     .qr-cell.off {
@@ -591,58 +691,50 @@
 
     .qr-stamp {
       position: absolute;
-      background: #fde047;
-      color: #17153b;
-      font-weight: 900;
+      background: #ffffff;
+      color: #b45309;
+      font-weight: 800;
       font-size: 0.68rem;
-      padding: 2px 7px;
-      border-radius: 5px;
-      border: 2px solid #17153b;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1.5px solid #f59e0b;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
+      letter-spacing: 0.5px;
     }
 
     .mono {
-      font-family: Consolas, "Courier New", monospace;
-      font-weight: 800;
-      font-size: 0.86rem;
+      font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+      font-weight: 700;
+      font-size: 0.84rem;
     }
 
-    .pass-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .pass-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .pass-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pass-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .pass-actions button { flex: 1; }
 
     .err-msg {
       background: var(--red-soft);
       color: var(--red);
-      border: 1.5px solid var(--red);
-      border-radius: 8px;
-      padding: 7px 10px;
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      border-radius: 10px;
+      padding: 8px 12px;
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      inset-inline-end: 20px;
-      background: #17153b;
-      color: #fde047;
-      border: 2px solid #fde047;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-weight: 800;
-      box-shadow: 5px 5px 0 #4f46e5;
+      bottom: 22px;
+      inset-inline-end: 22px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-weight: 600;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
       z-index: 999;
     }
 
@@ -650,9 +742,8 @@
       text-align: center;
       font-size: 0.82rem;
       color: var(--muted);
-      padding-top: 12px;
-      border-top: 2px dashed var(--border);
-      font-weight: 700;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
     }
 
     .hidden { display: none !important; }
@@ -689,14 +780,14 @@
     </div>
 
     <div class="landing-card">
-      <div class="landing-pill" id="landPill">🎟️ EVENTHUB · MULTI-LANGUAGE</div>
+      <div class="landing-pill" id="landPill">✨ EVENTHUB · MULTI-LANGUAGE</div>
       <h1 id="landTitle">Great moments start with one ticket.</h1>
       <p id="landDesc">“Show up, meet people, build something.” Create events, join paid or free sessions, and get your verified QR pass in English, हिन्दी, اردو or తెలుగు.</p>
       <div class="landing-features">
-        <span class="lf-chip" id="lf1">💳 Paid &amp; Free Sections</span>
-        <span class="lf-chip" id="lf2">📱 Demo UPI QR Payment</span>
-        <span class="lf-chip" id="lf3">🎟️ Verified QR Pass</span>
-        <span class="lf-chip" id="lf4">🌐 4 Languages (RTL Ready)</span>
+        <span class="lf-chip">💳 Paid &amp; Free Sections</span>
+        <span class="lf-chip">📱 Demo UPI QR Payment</span>
+        <span class="lf-chip">🎟️ Verified QR Pass</span>
+        <span class="lf-chip">🌐 4 Languages (RTL Ready)</span>
       </div>
       <button id="openAppBtn" class="open-btn" type="button">Open EventHub →</button>
     </div>
@@ -754,8 +845,8 @@
       </div>
     </div>
 
-    <!-- EVENTS PANEL (PAID + FREE SEPARATE) -->
-    <section id="eventsPanel" style="display:grid;gap:18px;">
+    <!-- EVENTS PANEL -->
+    <section id="eventsPanel" style="display:grid;gap:20px;">
       <div class="toolbar">
         <input id="searchInput" class="search" type="search" placeholder="Search events, venue..." />
         <div class="pill-group" id="feeFilter">
@@ -765,8 +856,7 @@
         </div>
       </div>
 
-      <!-- Paid Events Section -->
-      <div id="paidEventsWrap" style="display:grid;gap:12px;">
+      <div id="paidEventsWrap" style="display:grid;gap:14px;">
         <div class="sec-head">
           <h2 id="hPaidEvents">💳 Paid Events</h2>
           <span class="sec-count" id="paidEvCount">0</span>
@@ -774,8 +864,7 @@
         <div class="grid" id="paidEventsGrid"></div>
       </div>
 
-      <!-- Free Events Section -->
-      <div id="freeEventsWrap" style="display:grid;gap:12px;">
+      <div id="freeEventsWrap" style="display:grid;gap:14px;">
         <div class="sec-head">
           <h2 id="hFreeEvents">🎟️ Free Events</h2>
           <span class="sec-count free" id="freeEvCount">0</span>
@@ -786,14 +875,13 @@
       <div id="eventsEmpty" class="empty-box hidden">No matching events found.</div>
     </section>
 
-    <!-- MEMBERS PANEL (PAID + FREE SEPARATE) -->
-    <section id="membersPanel" class="hidden" style="display:grid;gap:18px;">
+    <!-- MEMBERS PANEL -->
+    <section id="membersPanel" class="hidden" style="display:grid;gap:20px;">
       <div class="toolbar">
         <input id="memberSearch" class="search" type="search" placeholder="Search name, email, pass ID..." />
       </div>
 
-      <!-- Paid Members Section -->
-      <div id="paidMembersWrap" style="display:grid;gap:12px;">
+      <div id="paidMembersWrap" style="display:grid;gap:14px;">
         <div class="sec-head">
           <h2 id="hPaidMembers">💳 Paid Members</h2>
           <span class="sec-count" id="paidMemCount">0</span>
@@ -801,8 +889,7 @@
         <div class="grid" id="paidMembersGrid"></div>
       </div>
 
-      <!-- Free Members Section -->
-      <div id="freeMembersWrap" style="display:grid;gap:12px;">
+      <div id="freeMembersWrap" style="display:grid;gap:14px;">
         <div class="sec-head">
           <h2 id="hFreeMembers">🎟️ Free Members</h2>
           <span class="sec-count free" id="freeMemCount">0</span>
@@ -814,7 +901,7 @@
     </section>
 
     <footer class="app-footer">
-      EventHub · Neo-Brutalist Multi-Language Event &amp; Pass Platform (Demo Data in localStorage)
+      EventHub · Modern Teal &amp; Slate Edition · Multi-Language (Demo Data stored in localStorage)
     </footer>
   </main>
 
@@ -1022,11 +1109,11 @@
               <span>📍 ${esc(e.venue)}</span>
             </div>
             <progress max="${+e.capacity}" value="${n}"></progress>
-            <small>${n} / ${+e.capacity} · ${left} ${t("seats")}</small>
+            <small style="color:var(--muted);font-weight:500;">${n} / ${+e.capacity} · ${left} ${t("seats")}</small>
             <div class="cut">
               <span class="price-big">${price(e.fee)}</span>
               <div class="card-btns">
-                <button class="pri btn-sm" data-join="${esc(e.id)}" ${left < 1 ? "disabled" : ""}>${left < 1 ? t("full") : isPaid ? t("payJoin") : t("join")}</button>
+                <button class="${isPaid ? "pri" : "btn-green"} btn-sm" data-join="${esc(e.id)}" ${left < 1 ? "disabled" : ""}>${left < 1 ? t("full") : isPaid ? t("payJoin") : t("join")}</button>
                 <button class="btn-sm" data-edit="${esc(e.id)}" title="${t("edit")}">✏️</button>
                 <button class="btn-sm btn-danger" data-del="${esc(e.id)}" title="${t("del")}">🗑️</button>
               </div>
@@ -1066,12 +1153,10 @@
         $("lang").value = lang;
         $("landingLang").value = lang;
 
-        // Landing translations
         $("landTitle").textContent = t("landTitle");
         $("landDesc").textContent = t("landDesc");
         $("openAppBtn").textContent = t("openBtn");
 
-        // Header & Stats
         $("introBtn").textContent = t("intro");
         $("newEventBtn").textContent = t("new");
         $("stEvLbl").textContent = t("ev");
@@ -1101,13 +1186,11 @@
         $("eventsEmpty").textContent = t("emptyEv");
         $("membersEmpty").textContent = t("emptyMem");
 
-        // View toggle
         $("eventsPanel").classList.toggle("hidden", activeView !== "events");
         $("membersPanel").classList.toggle("hidden", activeView !== "members");
         $("tabSwitch").querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b.dataset.view === activeView));
         $("feeFilter").querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b.dataset.fee === feeFilter));
 
-        // Events split Paid / Free
         const q = $("searchInput").value.trim().toLowerCase();
         const evList = S.events.filter((e) => {
           const isPaid = Number(e.fee) > 0;
@@ -1126,7 +1209,6 @@
         $("freeEventsGrid").innerHTML = freeEv.map(eventCardHtml).join("");
         $("eventsEmpty").classList.toggle("hidden", evList.length > 0);
 
-        // Members split Paid / Free
         const mq = $("memberSearch").value.trim().toLowerCase();
         const memList = S.attendees.filter((a) =>
           !mq ||
@@ -1152,33 +1234,33 @@
         const isPaid = a.paymentStatus === "paid";
         openDlg(`
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <small style="color:#fde047;font-weight:900;letter-spacing:0.6px;">EVENTHUB · ${esc(t("pass").toUpperCase())}</small>
+            <small style="color:#5eead4;font-weight:700;letter-spacing:0.8px;">EVENTHUB · ${esc(t("pass").toUpperCase())}</small>
             <div class="pass-pills">
               <span class="tag ${isPaid ? "paid" : "free"}">${isPaid ? "PAID ₹" + Number(a.amountPaid).toLocaleString("en-IN") : t("free")}</span>
               <span class="tag ${a.checkedIn ? "ok" : ""}">${a.checkedIn ? t("done") : "JOINED"}</span>
             </div>
           </div>
-          <h2>${esc(e?.title || "Event")}</h2>
-          <p style="font-size:0.9rem;opacity:0.85;">📅 ${esc(e?.date || "")} · ${esc(e?.time || "10:00")} &nbsp; 📍 ${esc(e?.venue || "")}</p>
+          <h2 style="font-size:1.3rem;">${esc(e?.title || "Event")}</h2>
+          <p style="font-size:0.88rem;color:rgba(226,232,240,0.8);">📅 ${esc(e?.date || "")} · ${esc(e?.time || "10:00")} &nbsp; 📍 ${esc(e?.venue || "")}</p>
           <div class="qr-wrap">
             <div class="qr-grid" id="passQr"></div>
             <span class="mono">${esc(a.ticketId)} · ${esc(a.paymentId)}</span>
           </div>
           <div class="cut">
             <div>
-              <small style="opacity:0.7;">${esc(t("name"))}</small>
-              <div style="font-weight:900;font-size:1.1rem;">${esc(a.name)}</div>
+              <small style="opacity:0.65;font-size:0.72rem;text-transform:uppercase;">${esc(t("name"))}</small>
+              <div style="font-weight:700;font-size:1.08rem;">${esc(a.name)}</div>
             </div>
             <div style="text-align:end;">
-              <small style="opacity:0.7;">${isPaid ? "UTR (DEMO)" : "TYPE"}</small>
-              <div class="mono">${esc(isPaid ? (a.utr || a.paymentId) : "FREE-PASS")}</div>
+              <small style="opacity:0.65;font-size:0.72rem;text-transform:uppercase;">${isPaid ? "UTR (DEMO)" : "TYPE"}</small>
+              <div class="mono" style="color:#5eead4;">${esc(isPaid ? (a.utr || a.paymentId) : "FREE-PASS")}</div>
             </div>
           </div>
           <div class="pass-actions no-print">
             <button type="button" id="copyProofBtn" class="pri btn-sm">📋 ${t("copy")}</button>
-            <button type="button" onclick="window.print()" class="btn-sm">🖨️ ${t("print")}</button>
+            <button type="button" onclick="window.print()" class="btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.22);">🖨️ ${t("print")}</button>
           </div>
-          <button type="button" data-close class="no-print">${t("close")}</button>
+          <button type="button" data-close class="no-print" style="background:transparent;color:#cbd5e1;border-color:rgba(255,255,255,0.18);">${t("close")}</button>
         `, true);
 
         drawQr($("passQr"), `${a.ticketId}|${a.paymentId}|${a.email}`, 9);
@@ -1222,7 +1304,7 @@
             <input name="email" type="email" placeholder="${esc(t("email"))}" required maxlength="100" />
             <input name="role" placeholder="${esc(t("role"))}" maxlength="80" />
             <div id="joinErr" class="err-msg hidden"></div>
-            <button class="pri">${isPaid ? t("payJoin") : t("join")} · ${price(ev.fee)}</button>
+            <button class="${isPaid ? "pri" : "btn-green"}">${isPaid ? t("payJoin") : t("join")} · ${price(ev.fee)}</button>
             <button type="button" data-close>${t("close")}</button>
           </form>
         `);
@@ -1239,16 +1321,15 @@
           }
           if (!isPaid) return addAttendee(ev, d, "FREE-PASS", "");
 
-          // Step 2: Demo Payment QR screen
           const payRef = "PAY-" + Math.floor(100000 + Math.random() * 899999);
           const demoUtr = "UTR" + Math.floor(10000000 + Math.random() * 89999999);
           openDlg(`
             <h3>💳 ₹${Number(ev.fee).toLocaleString("en-IN")} — ${esc(ev.title)}</h3>
-            <div class="err-msg" style="background:var(--amber-soft);color:var(--amber);border-color:var(--amber);">⚠️ ${esc(t("demo"))}</div>
+            <div class="err-msg" style="background:var(--amber-soft);color:var(--amber);border-color:rgba(217,119,6,0.3);">⚠️ ${esc(t("demo"))}</div>
             <div class="qr-wrap">
               <div class="qr-grid" id="payQr"></div>
               <span class="qr-stamp">DEMO QR</span>
-              <small style="font-weight:800;">${esc(t("scanQr"))}</small>
+              <small style="font-weight:700;">${esc(t("scanQr"))}</small>
               <span class="mono">eventhub-demo@upi · ${payRef}</span>
             </div>
             <input id="utrBox" value="${demoUtr}" aria-label="Demo UTR Reference" />
@@ -1300,7 +1381,6 @@
         };
       }
 
-      // Wire events
       $("openAppBtn").onclick = openApp;
       $("introBtn").onclick = openLanding;
       $("backLandingBtn").onclick = openLanding;
