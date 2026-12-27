@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventHub — Great Moments Start With One Ticket</title>
+  <style>
+    :root {
+      --bg: #f3f5fb;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --text: #17153b;
+      --muted: #4b4a6a;
+      --pri: #4f46e5;
+      --pri-soft: #eef2ff;
+      --yellow: #fde047;
+      --yellow-hover: #facc15;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --border: #17153b;
+      --shadow-col: #4f46e5;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #17203a;
+      --card-2: #10172b;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --pri: #818cf8;
+      --pri-soft: rgba(129, 140, 248, 0.18);
+      --green-soft: rgba(16, 185, 129, 0.18);
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --red-soft: rgba(239, 68, 68, 0.18);
+      --border: #e2e8f0;
+      --shadow-col: #6366f1;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font: 15px/1.55 "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* ============ LANDING / WELCOME SCREEN ============ */
+    #landingView {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(79, 70, 229, 0.42), transparent 46%),
+        radial-gradient(circle at 82% 80%, rgba(253, 224, 71, 0.14), transparent 42%),
+        #17153b;
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 20px;
+      position: relative;
+    }
+
+    .landing-top {
+      position: fixed;
+      top: 18px;
+      inset-inline: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1120px;
+      margin: 0 auto;
+      gap: 10px;
+    }
+
+    .landing-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+
+    .landing-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--yellow);
+      color: #17153b;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      border: 2px solid #0b1120;
+      box-shadow: 3px 3px 0 #4f46e5;
+    }
+
+    .landing-card {
+      max-width: 740px;
+      padding: 36px 24px;
+      display: grid;
+      gap: 20px;
+      justify-items: center;
+    }
+
+    .landing-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #fde047;
+    }
+
+    .landing-card h1 {
+      font-size: clamp(2.3rem, 6.8vw, 4.3rem);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .landing-card p {
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 580px;
+    }
+
+    .landing-features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .lf-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .open-btn {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--yellow);
+      color: #17153b;
+      padding: 15px 32px;
+      border: 2.5px solid #0b1120;
+      border-radius: 10px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 6px 6px 0 #4f46e5;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .open-btn:hover {
+      background: var(--yellow-hover);
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 #4f46e5;
+    }
+
+    .open-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 #4f46e5;
+    }
+
+    .landing-lang {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font: inherit;
+      font-weight: 700;
+      min-height: 40px;
+      cursor: pointer;
+    }
+    .landing-lang option { color: #17153b; background: #fff; }
+
+    /* ============ MAIN HOME APP ============ */
+    #appView {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: grid;
+      gap: 20px;
+    }
+
+    header.app-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 6px 6px 0 var(--shadow-col);
+      padding: 12px 16px;
+    }
+
+    .head-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-inline-end: auto;
+      cursor: pointer;
+    }
+
+    .head-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--yellow);
+      color: #17153b;
+      border: 2px solid var(--border);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+
+    .head-brand h1 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--pri);
+      line-height: 1.1;
+    }
+
+    .head-brand small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    input, select, button {
+      font: inherit;
+      font-size: 15px;
+      min-height: 42px;
+      padding: 6px 12px;
+      border: 2px solid var(--border);
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    button:hover:not(:disabled) { transform: translate(-1px, -1px); }
+    button:active:not(:disabled) { transform: translate(1px, 1px); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .pri {
+      background: var(--yellow);
+      color: #17153b;
+      border-color: #17153b;
+      box-shadow: 3px 3px 0 #17153b;
+    }
+    [data-theme="dark"] .pri { box-shadow: 3px 3px 0 #6366f1; }
+    .pri:hover:not(:disabled) { background: var(--yellow-hover); }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--border);
+      box-shadow: 3px 3px 0 var(--border);
+    }
+
+    .btn-danger {
+      color: var(--red);
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 4px 10px;
+      font-size: 13.5px;
+    }
+
+    /* Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      box-shadow: 5px 5px 0 var(--shadow-col);
+      padding: 14px 16px;
+      display: grid;
+      gap: 2px;
+    }
+
+    .stat-box small {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+    }
+
+    .stat-box strong {
+      font-size: 1.7rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .stat-box.accent-rev strong { color: var(--green); }
+    .stat-box.accent-pri strong { color: var(--pri); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .toolbar .search {
+      flex: 1 1 230px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      min-height: 38px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .pill.active {
+      background: var(--pri);
+      color: #fff;
+      box-shadow: 3px 3px 0 var(--border);
+    }
+
+    .demo-note {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 2px solid var(--amber);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 3px dashed var(--pri);
+      margin-top: 6px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.28rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-count {
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      border: 2px solid var(--border);
+      background: var(--pri-soft);
+      color: var(--pri);
+    }
+
+    .sec-count.free {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    /* Neo-brutalist Ticket Grid */
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    }
+
+    .tk {
+      background: var(--card);
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      box-shadow: 6px 6px 0 var(--shadow-col);
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .tk:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--shadow-col);
+    }
+
+    .tk.free-card {
+      box-shadow: 6px 6px 0 var(--green);
+    }
+    .tk.free-card:hover {
+      box-shadow: 8px 8px 0 var(--green);
+    }
+
+    .tk-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      border: 1.5px solid var(--border);
+      background: var(--pri-soft);
+      color: var(--pri);
+    }
+
+    .tag.paid { background: var(--yellow); color: #17153b; }
+    .tag.free { background: var(--green-soft); color: var(--green); }
+    .tag.ok { background: var(--green-soft); color: var(--green); }
+    .tag.full { background: var(--red-soft); color: var(--red); }
+
+    .tk h3 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .tk-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: grid;
+      gap: 2px;
+    }
+
+    progress {
+      width: 100%;
+      height: 12px;
+      accent-color: var(--pri);
+    }
+    .tk.free-card progress { accent-color: var(--green); }
+
+    .cut {
+      border-top: 3px dashed var(--pri);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tk.free-card .cut { border-top-color: var(--green); }
+
+    .price-big {
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .card-btns {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .empty-box {
+      background: var(--card);
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Dialog Modal */
+    dialog {
+      margin: auto;
+      width: min(440px, 94vw);
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 8px;
+    }
+    dialog::backdrop {
+      background: rgba(11, 17, 32, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    dialog form {
+      display: grid;
+      gap: 10px;
+    }
+    .dlg-card {
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 8px 8px 0 var(--shadow-col);
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+    .dlg-card.pass-card {
+      background: #17153b;
+      color: #fff;
+      border-color: #fde047;
+      box-shadow: 8px 8px 0 #4f46e5;
+    }
+    .dlg-card.pass-card .cut {
+      border-top-color: #fde047;
+    }
+
+    .qr-wrap {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      padding: 12px;
+      background: #ffffff;
+      color: #17153b;
+      border: 2px solid #17153b;
+      border-radius: 14px;
+      position: relative;
+    }
+
+    .qr-grid {
+      width: 148px;
+      height: 148px;
+      display: grid;
+      gap: 2px;
+    }
+    .qr-cell {
+      background: #17153b;
+      border-radius: 1.5px;
+    }
+    .qr-cell.off {
+      background: transparent;
+    }
+
+    .qr-stamp {
+      position: absolute;
+      background: #fde047;
+      color: #17153b;
+      font-weight: 900;
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 2px solid #17153b;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .mono {
+      font-family: Consolas, "Courier New", monospace;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .pass-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pass-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pass-actions button { flex: 1; }
+
+    .err-msg {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1.5px solid var(--red);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-end: 20px;
+      background: #17153b;
+      color: #fde047;
+      border: 2px solid #fde047;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 800;
+      box-shadow: 5px 5px 0 #4f46e5;
+      z-index: 999;
+    }
+
+    .app-footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-top: 12px;
+      border-top: 2px dashed var(--border);
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #passPrint, #passPrint * { visibility: visible; }
+      #passPrint { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 380px; }
+      #passPrint .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LANDING PAGE ================= -->
+  <section id="landingView">
+    <div class="landing-top">
+      <div class="landing-brand">
+        <div class="landing-badge">EH</div>
+        <span>EventHub</span>
+      </div>
+      <select id="landingLang" class="landing-lang" aria-label="Language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ur">اردو</option>
+        <option value="te">తెలుగు</option>
+      </select>
+    </div>
+
+    <div class="landing-card">
+      <div class="landing-pill" id="landPill">🎟️ EVENTHUB · MULTI-LANGUAGE</div>
+      <h1 id="landTitle">Great moments start with one ticket.</h1>
+      <p id="landDesc">“Show up, meet people, build something.” Create events, join paid or free sessions, and get your verified QR pass in English, हिन्दी, اردو or తెలుగు.</p>
+      <div class="landing-features">
+        <span class="lf-chip" id="lf1">💳 Paid &amp; Free Sections</span>
+        <span class="lf-chip" id="lf2">📱 Demo UPI QR Payment</span>
+        <span class="lf-chip" id="lf3">🎟️ Verified QR Pass</span>
+        <span class="lf-chip" id="lf4">🌐 4 Languages (RTL Ready)</span>
+      </div>
+      <button id="openAppBtn" class="open-btn" type="button">Open EventHub →</button>
+    </div>
+  </section>
+
+  <!-- ================= HOME PAGE / APP ================= -->
+  <main id="appView" class="hidden">
+    <header class="app-head">
+      <div class="head-brand" id="backLandingBtn" title="Back to welcome page">
+        <div class="head-mark">EH</div>
+        <div>
+          <h1>EventHub</h1>
+          <small id="headSub">Events · Payments · QR Passes</small>
+        </div>
+      </div>
+      <button id="introBtn" class="btn-sm" type="button">🏠 Intro</button>
+      <select id="lang" aria-label="Language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ur">اردو</option>
+        <option value="te">తెలుగు</option>
+      </select>
+      <button id="themeBtn" type="button" title="Toggle Dark/Light Theme">🌓</button>
+      <button id="exportBtn" class="btn-sm" type="button">⬇ CSV</button>
+      <button id="resetBtn" class="btn-sm" type="button">↻</button>
+      <button id="newEventBtn" class="pri" type="button">+ Create event</button>
+    </header>
+
+    <!-- Live KPI Stats -->
+    <section class="stats-grid" aria-label="Statistics">
+      <article class="stat-box">
+        <small id="stEvLbl">Events</small>
+        <strong id="stEvVal">0</strong>
+      </article>
+      <article class="stat-box accent-pri">
+        <small id="stMemLbl">Members</small>
+        <strong id="stMemVal">0</strong>
+      </article>
+      <article class="stat-box">
+        <small id="stInLbl">Checked in</small>
+        <strong id="stInVal">0</strong>
+      </article>
+      <article class="stat-box accent-rev">
+        <small id="stRevLbl">Demo revenue</small>
+        <strong id="stRevVal">₹0</strong>
+      </article>
+    </section>
+
+    <!-- Demo Payment Banner -->
+    <div class="demo-note">
+      <span id="demoBanner">⚠️ Demo payment only. Do not send real money.</span>
+      <div class="pill-group" id="tabSwitch">
+        <button class="pill active" data-view="events" type="button" id="tabEventsBtn">✨ Events</button>
+        <button class="pill" data-view="members" type="button" id="tabMembersBtn">🧾 Members</button>
+      </div>
+    </div>
+
+    <!-- EVENTS PANEL (PAID + FREE SEPARATE) -->
+    <section id="eventsPanel" style="display:grid;gap:18px;">
+      <div class="toolbar">
+        <input id="searchInput" class="search" type="search" placeholder="Search events, venue..." />
+        <div class="pill-group" id="feeFilter">
+          <button class="pill active" data-fee="all" type="button" id="fAll">All</button>
+          <button class="pill" data-fee="paid" type="button" id="fPaid">💳 Paid</button>
+          <button class="pill" data-fee="free" type="button" id="fFree">🎟️ Free</button>
+        </div>
+      </div>
+
+      <!-- Paid Events Section -->
+      <div id="paidEventsWrap" style="display:grid;gap:12px;">
+        <div class="sec-head">
+          <h2 id="hPaidEvents">💳 Paid Events</h2>
+          <span class="sec-count" id="paidEvCount">0</span>
+        </div>
+        <div class="grid" id="paidEventsGrid"></div>
+      </div>
+
+      <!-- Free Events Section -->
+      <div id="freeEventsWrap" style="display:grid;gap:12px;">
+        <div class="sec-head">
+          <h2 id="hFreeEvents">🎟️ Free Events</h2>
+          <span class="sec-count free" id="freeEvCount">0</span>
+        </div>
+        <div class="grid" id="freeEventsGrid"></div>
+      </div>
+
+      <div id="eventsEmpty" class="empty-box hidden">No matching events found.</div>
+    </section>
+
+    <!-- MEMBERS PANEL (PAID + FREE SEPARATE) -->
+    <section id="membersPanel" class="hidden" style="display:grid;gap:18px;">
+      <div class="toolbar">
+        <input id="memberSearch" class="search" type="search" placeholder="Search name, email, pass ID..." />
+      </div>
+
+      <!-- Paid Members Section -->
+      <div id="paidMembersWrap" style="display:grid;gap:12px;">
+        <div class="sec-head">
+          <h2 id="hPaidMembers">💳 Paid Members</h2>
+          <span class="sec-count" id="paidMemCount">0</span>
+        </div>
+        <div class="grid" id="paidMembersGrid"></div>
+      </div>
+
+      <!-- Free Members Section -->
+      <div id="freeMembersWrap" style="display:grid;gap:12px;">
+        <div class="sec-head">
+          <h2 id="hFreeMembers">🎟️ Free Members</h2>
+          <span class="sec-count free" id="freeMemCount">0</span>
+        </div>
+        <div class="grid" id="freeMembersGrid"></div>
+      </div>
+
+      <div id="membersEmpty" class="empty-box hidden">No members registered yet.</div>
+    </section>
+
+    <footer class="app-footer">
+      EventHub · Neo-Brutalist Multi-Language Event &amp; Pass Platform (Demo Data in localStorage)
+    </footer>
+  </main>
+
+  <dialog id="dlg">
+    <div id="dlgBox"></div>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const KEY = "eventhub_payments_v2";
+      const LANG_KEY = "sw_lang";
+      const THEME_KEY = "eh_theme";
+      const LANGS = ["en", "hi", "ur", "te"];
+
+      const D = {
+        landTitle: [
+          "Great moments start with one ticket.",
+          "शानदार पल एक टिकट से शुरू होते हैं।",
+          "شاندار لمحات ایک ٹکٹ سے شروع ہوتے ہیں۔",
+          "గొప్ప క్షణాలు ఒక టికెట్‌తో మొదలవుతాయి."
+        ],
+        landDesc: [
+          "“Show up, meet people, build something.” Create events, join paid or free sessions, and get your verified QR pass in English, हिन्दी, اردو or తెలుగు.",
+          "“आएँ, लोगों से मिलें, कुछ नया बनाएँ।” इवेंट बनाएँ, पेड या मुफ़्त सेशन जॉइन करें और अपना QR पास पाएँ।",
+          "“آئیں، لوگوں سے ملیں، کچھ نیا بنائیں۔” ایونٹس بنائیں، پیڈ یا مفت سیشن جوائن کریں اور اپنا تصدیق شدہ QR پاس حاصل کریں۔",
+          "“రండి, కొత్తవారిని కలవండి, ఏదైనా నిర్మించండి.” ఈవెంట్లు సృష్టించండి, పెయిడ్ లేదా ఉచిత సెషన్లలో చేరి QR పాస్ పొందండి."
+        ],
+        openBtn: ["Open EventHub →", "EventHub खोलें →", "EventHub کھولیں ←", "EventHub తెరవండి →"],
+        intro: ["🏠 Intro", "🏠 होम", "🏠 شروع", "🏠 హోమ్"],
+        new: ["+ Create event", "+ इवेंट बनाएँ", "+ ایونٹ بنائیں", "+ ఈవెంట్ సృష్టించు"],
+        join: ["Join", "शामिल हों", "شامل ہوں", "చేరండి"],
+        payJoin: ["Pay & Join", "भुगतान करें", "ادائیگی کریں", "చెల్లించి చేరండి"],
+        free: ["Free", "मुफ़्त", "مفت", "ఉచితం"],
+        paid: ["Paid", "पेड", "پیڈ", "పెయిడ్"],
+        all: ["All", "सभी", "سب", "అన్నీ"],
+        full: ["Full", "भर गया", "بھر گیا", "నిండింది"],
+        seats: ["seats left", "सीटें बाकी", "نشستیں باقی", "సీట్లు మిగిలాయి"],
+        people: ["Members", "सदस्य", "ممبران", "సభ్యులు"],
+        ev: ["Events", "इवेंट", "ایونٹس", "ఈవెంట్లు"],
+        checked: ["Checked in", "चेक-इन हुए", "چیک اِن ہوئے", "చెక్-ఇన్ అయ్యారు"],
+        rev: ["Demo revenue", "डेमो कमाई", "ڈیمو آمدنی", "డెమో ఆదాయం"],
+        paidEv: ["Paid Events", "पेड इवेंट", "پیڈ ایونٹس", "పెయిడ్ ఈవెంట్లు"],
+        freeEv: ["Free Events", "मुफ़्त इवेंट", "مفت ایونٹس", "ఉచిత ఈవెంట్లు"],
+        paidMem: ["Paid Members", "पेड सदस्य", "پیڈ ممبران", "పెయిడ్ సభ్యులు"],
+        freeMem: ["Free Members", "मुफ़्त सदस्य", "مفت ممبران", "ఉచిత సభ్యులు"],
+        name: ["Full Name", "पूरा नाम", "پورا نام", "పూర్తి పేరు"],
+        email: ["Email", "ईमेल", "ای میل", "ఈమెయిల్"],
+        role: ["Role / College (Optional)", "भूमिका / कॉलेज", "کردار / کالج", "పాత్ర / కాలేజీ"],
+        title: ["Event title", "इवेंट का नाम", "ایونٹ کا نام", "ఈవెంట్ పేరు"],
+        venue: ["Venue", "जगह", "مقام", "వేదిక"],
+        date: ["Date", "तारीख", "تاریخ", "తేదీ"],
+        time: ["Time", "समय", "وقت", "సమయం"],
+        fee: ["Fee ₹ (0 = Free)", "शुल्क ₹ (0 = मुफ़्त)", "فیس ₹ (0 = مفت)", "రుసుము ₹ (0 = ఉచితం)"],
+        cap: ["Seats", "सीटें", "نشستیں", "సీట్లు"],
+        save: ["Save", "सेव करें", "محفوظ کریں", "సేవ్"],
+        close: ["Close", "बंद करें", "بند کریں", "మూసివేయి"],
+        edit: ["Edit", "बदलें", "ترمیم", "మార్చు"],
+        del: ["Delete", "हटाएँ", "حذف", "తొలగించు"],
+        demo: [
+          "Demo payment only. Do not send real money.",
+          "सिर्फ़ डेमो भुगतान। असली पैसे न भेजें।",
+          "صرف ڈیمو ادائیگی۔ اصل رقم نہ بھیجیں۔",
+          "డెమో చెల్లింపు మాత్రమే. నిజమైన డబ్బు పంపవద్దు."
+        ],
+        pay: [
+          "Confirm Demo Payment",
+          "डेमो भुगतान पक्का करें",
+          "ڈیمو ادائیگی کی تصدیق",
+          "డెమో చెల్లింపు నిర్ధారించు"
+        ],
+        pass: ["Verified Pass", "आपका पास", "تصدیق شدہ پاس", "మీ ధృవీకరించిన పాస్"],
+        in: ["Check in", "चेक इन", "چیک اِن", "చెక్ ఇన్"],
+        undo: ["Undo", "वापस करें", "واپس کریں", "రద్దు"],
+        done: ["Checked in", "पहुँच गए", "پہنچ گئے", "హాజరయ్యారు"],
+        dup: [
+          "This email is already registered for this event.",
+          "यह ईमेल पहले से दर्ज है।",
+          "یہ ای میل پہلے سے درج ہے۔",
+          "ఈ ఈమెయిల్ ఇప్పటికే నమోదైంది."
+        ],
+        copy: ["Copy Proof", "प्रूफ कॉपी करें", "ثبوت کاپی کریں", "ప్రూఫ్ కాపీ"],
+        print: ["Print Pass", "प्रिंट करें", "پرنٹ کریں", "ప్రింట్"],
+        searchEv: ["Search events, venue...", "इवेंट या जगह खोजें...", "ایونٹ یا مقام تلاش کریں...", "ఈవెంట్ లేదా వేదిక వెతకండి..."],
+        searchMem: ["Search name, email, pass ID...", "नाम, ईमेल या पास ID खोजें...", "نام، ای میل یا پاس ID تلاش کریں...", "పేరు, ఈమెయిల్ లేదా పాస్ ID..."],
+        emptyEv: ["No matching events found.", "कोई इवेंट नहीं मिला।", "کوئی ایونٹ نہیں ملا۔", "ఈవెంట్లు కనుగొనబడలేదు."],
+        emptyMem: ["No members registered yet.", "अभी कोई सदस्य नहीं है।", "ابھی کوئی ممبر درج نہیں۔", "సభ్యులు ఇంకా లేరు."],
+        scanQr: ["Scan Demo Payment QR to Join", "डेमो पेमेंट QR स्कैन करें", "ڈیمو ادائیگی QR اسکین کریں", "డెమో పేమెంట్ QR స్కాన్ చేయండి"]
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+      const clone = (v) => JSON.parse(JSON.stringify(v));
+
+      let lang = "en";
+      try { lang = localStorage.getItem(LANG_KEY) || "en"; } catch {}
+      if (!LANGS.includes(lang)) lang = "en";
+
+      const t = (k) => D[k][LANGS.indexOf(lang)] || D[k][0];
+      const price = (n) => Number(n) > 0 ? "₹" + Number(n).toLocaleString("en-IN") : t("free");
+
+      const DEFAULT_STATE = {
+        nextTicketNum: 1006,
+        events: [
+          { id: "ev-1", title: "Hyderabad Startup Pitch Night", fee: 299, date: "2027-01-12", time: "17:30", venue: "Raidurg, Hyderabad", capacity: 120, category: "Startup Meetup", description: "Founders pitch ideas in 5 minutes to mentors and builders." },
+          { id: "ev-2", title: "Frontend Web Workshop", fee: 199, date: "2027-01-18", time: "10:00", venue: "Banjara Hills", capacity: 60, category: "Workshop", description: "Hands-on HTML, CSS and JavaScript lab." },
+          { id: "ev-3", title: "Campus Build Hackathon", fee: 499, date: "2027-01-25", time: "09:00", venue: "Seminar Hall A, Hyderabad", capacity: 80, category: "Hackathon", description: "24-hour team sprint solving real student problems." },
+          { id: "ev-4", title: "Founders Coffee Mixer", fee: 0, date: "2027-02-02", time: "11:00", venue: "Madhapur", capacity: 45, category: "Networking", description: "Free community meetup for students & founders." },
+          { id: "ev-5", title: "Git & GitHub Starter Session", fee: 0, date: "2027-02-08", time: "15:00", venue: "Jubilee Hills", capacity: 50, category: "Workshop", description: "Learn version control and deploy free portfolio sites." }
+        ],
+        attendees: [
+          { id: "att-1", ticketId: "EH-1001", eventId: "ev-1", name: "Aisha Rahman", email: "aisha@example.com", role: "CSE Student", amountPaid: 299, paymentStatus: "paid", paymentId: "PAY-482190", utr: "UTR90482190", checkedIn: true, registeredAt: "2026-12-20T10:15:00Z" },
+          { id: "att-2", ticketId: "EH-1002", eventId: "ev-2", name: "Sneha Reddy", email: "sneha@example.com", role: "B.Tech 2nd Year", amountPaid: 199, paymentStatus: "paid", paymentId: "PAY-482311", utr: "UTR90482311", checkedIn: false, registeredAt: "2026-12-22T09:05:00Z" },
+          { id: "att-3", ticketId: "EH-1003", eventId: "ev-4", name: "Farhan Ali", email: "farhan@example.com", role: "Volunteer", amountPaid: 0, paymentStatus: "free", paymentId: "FREE-PASS", utr: "", checkedIn: true, registeredAt: "2026-12-24T12:10:00Z" }
+        ]
+      };
+
+      function loadState() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(KEY));
+          if (parsed && Array.isArray(parsed.events) && Array.isArray(parsed.attendees)) return parsed;
+        } catch {}
+        return clone(DEFAULT_STATE);
+      }
+
+      let S = loadState();
+      let activeView = "events";
+      let feeFilter = "all";
+      let toastTimer = null;
+
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+      const count = (id) => S.attendees.filter((a) => a.eventId === id).length;
+
+      function toast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        try { localStorage.setItem(THEME_KEY, theme); } catch {}
+      }
+      try { applyTheme(localStorage.getItem(THEME_KEY) || "light"); } catch {}
+
+      function drawQr(container, seedText, size) {
+        let seed = 0;
+        for (const ch of String(seedText)) seed = (seed * 33 + ch.charCodeAt(0)) % 1000003;
+        container.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+        container.style.gridTemplateRows = `repeat(${size}, 1fr)`;
+        const cells = [];
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const tl = r < 3 && c < 3;
+            const tr = r < 3 && c >= size - 3;
+            const bl = r >= size - 3 && c < 3;
+            const border =
+              (tl && (r === 0 || r === 2 || c === 0 || c === 2 || (r === 1 && c === 1))) ||
+              (tr && (r === 0 || r === 2 || c === size - 1 || c === size - 3 || (r === 1 && c === size - 2))) ||
+              (bl && (r === size - 1 || r === size - 3 || c === 0 || c === 2 || (r === size - 2 && c === 1)));
+            const on = (tl || tr || bl) ? border : ((seed + r * 29 + c * 17 + r * c) % 5 < 3);
+            cells.push(`<span class="qr-cell ${on ? "" : "off"}"></span>`);
+          }
+        }
+        container.innerHTML = cells.join("");
+      }
+
+      function openApp() {
+        $("landingView").classList.add("hidden");
+        $("appView").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function openLanding() {
+        $("appView").classList.add("hidden");
+        $("landingView").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function openDlg(html, isPass = false) {
+        $("dlgBox").innerHTML = `<div class="dlg-card ${isPass ? "pass-card" : ""}" id="${isPass ? "passPrint" : ""}">${html}</div>`;
+        if (!$("dlg").open) $("dlg").showModal();
+        const closeBtn = $("dlgBox").querySelector("[data-close]");
+        if (closeBtn) closeBtn.onclick = () => $("dlg").close();
+      }
+
+      function eventCardHtml(e) {
+        const n = count(e.id);
+        const left = Math.max(0, Number(e.capacity) - n);
+        const isPaid = Number(e.fee) > 0;
+        return `
+          <article class="tk ${isPaid ? "" : "free-card"}">
+            <div class="tk-top">
+              <span class="tag ${isPaid ? "paid" : "free"}">${isPaid ? "💳 " + t("paid") : "🎟️ " + t("free")}</span>
+              <span class="tag ${left < 1 ? "full" : "ok"}">${left < 1 ? t("full") : `${left} ${t("seats")}`}</span>
+            </div>
+            <h3>${esc(e.title)}</h3>
+            <div class="tk-meta">
+              <span>📅 ${esc(e.date)} · ${esc(e.time || "10:00")}</span>
+              <span>📍 ${esc(e.venue)}</span>
+            </div>
+            <progress max="${+e.capacity}" value="${n}"></progress>
+            <small>${n} / ${+e.capacity} · ${left} ${t("seats")}</small>
+            <div class="cut">
+              <span class="price-big">${price(e.fee)}</span>
+              <div class="card-btns">
+                <button class="pri btn-sm" data-join="${esc(e.id)}" ${left < 1 ? "disabled" : ""}>${left < 1 ? t("full") : isPaid ? t("payJoin") : t("join")}</button>
+                <button class="btn-sm" data-edit="${esc(e.id)}" title="${t("edit")}">✏️</button>
+                <button class="btn-sm btn-danger" data-del="${esc(e.id)}" title="${t("del")}">🗑️</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function memberCardHtml(a) {
+        const ev = S.events.find((e) => e.id === a.eventId);
+        const isPaid = a.paymentStatus === "paid";
+        return `
+          <article class="tk ${isPaid ? "" : "free-card"}">
+            <div class="tk-top">
+              <span class="tag ${isPaid ? "paid" : "free"}">${isPaid ? `PAID · ₹${Number(a.amountPaid).toLocaleString("en-IN")}` : t("free")}</span>
+              <span class="tag ${a.checkedIn ? "ok" : ""}">${a.checkedIn ? "✅ " + t("done") : "⏳ Joined"}</span>
+            </div>
+            <h3>${esc(a.name)}</h3>
+            <div class="tk-meta">
+              <span>🎪 ${esc(ev?.title || "Event")}</span>
+              <span class="mono">${esc(a.paymentId || "FREE-PASS")}</span>
+            </div>
+            <div class="cut">
+              <button class="pri btn-sm" data-pass="${esc(a.id)}">🎟️ ${esc(a.ticketId)}</button>
+              <div class="card-btns">
+                <button class="btn-sm ${a.checkedIn ? "" : "btn-green"}" data-in="${esc(a.id)}">${t(a.checkedIn ? "undo" : "in")}</button>
+                <button class="btn-sm btn-danger" data-rm="${esc(a.id)}" title="${t("del")}">🗑️</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function render() {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+        $("lang").value = lang;
+        $("landingLang").value = lang;
+
+        // Landing translations
+        $("landTitle").textContent = t("landTitle");
+        $("landDesc").textContent = t("landDesc");
+        $("openAppBtn").textContent = t("openBtn");
+
+        // Header & Stats
+        $("introBtn").textContent = t("intro");
+        $("newEventBtn").textContent = t("new");
+        $("stEvLbl").textContent = t("ev");
+        $("stMemLbl").textContent = t("people");
+        $("stInLbl").textContent = t("checked");
+        $("stRevLbl").textContent = t("rev");
+        $("demoBanner").textContent = "⚠️ " + t("demo");
+
+        const totalRev = S.attendees.reduce((s, a) => s + Number(a.amountPaid || 0), 0);
+        const totalIn = S.attendees.filter((a) => a.checkedIn).length;
+        $("stEvVal").textContent = S.events.length;
+        $("stMemVal").textContent = S.attendees.length;
+        $("stInVal").textContent = totalIn;
+        $("stRevVal").textContent = "₹" + totalRev.toLocaleString("en-IN");
+
+        $("tabEventsBtn").textContent = `✨ ${t("ev")} (${S.events.length})`;
+        $("tabMembersBtn").textContent = `🧾 ${t("people")} (${S.attendees.length})`;
+        $("fAll").textContent = t("all");
+        $("fPaid").textContent = "💳 " + t("paid");
+        $("fFree").textContent = "🎟️ " + t("free");
+        $("hPaidEvents").textContent = "💳 " + t("paidEv");
+        $("hFreeEvents").textContent = "🎟️ " + t("freeEv");
+        $("hPaidMembers").textContent = "💳 " + t("paidMem");
+        $("hFreeMembers").textContent = "🎟️ " + t("freeMem");
+        $("searchInput").placeholder = t("searchEv");
+        $("memberSearch").placeholder = t("searchMem");
+        $("eventsEmpty").textContent = t("emptyEv");
+        $("membersEmpty").textContent = t("emptyMem");
+
+        // View toggle
+        $("eventsPanel").classList.toggle("hidden", activeView !== "events");
+        $("membersPanel").classList.toggle("hidden", activeView !== "members");
+        $("tabSwitch").querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b.dataset.view === activeView));
+        $("feeFilter").querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b.dataset.fee === feeFilter));
+
+        // Events split Paid / Free
+        const q = $("searchInput").value.trim().toLowerCase();
+        const evList = S.events.filter((e) => {
+          const isPaid = Number(e.fee) > 0;
+          const fOk = feeFilter === "all" || (feeFilter === "paid" && isPaid) || (feeFilter === "free" && !isPaid);
+          const qOk = !q || e.title.toLowerCase().includes(q) || (e.venue || "").toLowerCase().includes(q);
+          return fOk && qOk;
+        });
+        const paidEv = evList.filter((e) => Number(e.fee) > 0);
+        const freeEv = evList.filter((e) => Number(e.fee) === 0);
+
+        $("paidEventsWrap").classList.toggle("hidden", paidEv.length === 0);
+        $("freeEventsWrap").classList.toggle("hidden", freeEv.length === 0);
+        $("paidEvCount").textContent = paidEv.length;
+        $("freeEvCount").textContent = freeEv.length;
+        $("paidEventsGrid").innerHTML = paidEv.map(eventCardHtml).join("");
+        $("freeEventsGrid").innerHTML = freeEv.map(eventCardHtml).join("");
+        $("eventsEmpty").classList.toggle("hidden", evList.length > 0);
+
+        // Members split Paid / Free
+        const mq = $("memberSearch").value.trim().toLowerCase();
+        const memList = S.attendees.filter((a) =>
+          !mq ||
+          a.name.toLowerCase().includes(mq) ||
+          a.email.toLowerCase().includes(mq) ||
+          a.ticketId.toLowerCase().includes(mq) ||
+          (a.paymentId || "").toLowerCase().includes(mq)
+        );
+        const paidMem = memList.filter((a) => a.paymentStatus === "paid");
+        const freeMem = memList.filter((a) => a.paymentStatus !== "paid");
+
+        $("paidMembersWrap").classList.toggle("hidden", paidMem.length === 0);
+        $("freeMembersWrap").classList.toggle("hidden", freeMem.length === 0);
+        $("paidMemCount").textContent = paidMem.length;
+        $("freeMemCount").textContent = freeMem.length;
+        $("paidMembersGrid").innerHTML = paidMem.map(memberCardHtml).join("");
+        $("freeMembersGrid").innerHTML = freeMem.map(memberCardHtml).join("");
+        $("membersEmpty").classList.toggle("hidden", memList.length > 0);
+      }
+
+      function showPass(a) {
+        const e = S.events.find((x) => x.id === a.eventId);
+        const isPaid = a.paymentStatus === "paid";
+        openDlg(`
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <small style="color:#fde047;font-weight:900;letter-spacing:0.6px;">EVENTHUB · ${esc(t("pass").toUpperCase())}</small>
+            <div class="pass-pills">
+              <span class="tag ${isPaid ? "paid" : "free"}">${isPaid ? "PAID ₹" + Number(a.amountPaid).toLocaleString("en-IN") : t("free")}</span>
+              <span class="tag ${a.checkedIn ? "ok" : ""}">${a.checkedIn ? t("done") : "JOINED"}</span>
+            </div>
+          </div>
+          <h2>${esc(e?.title || "Event")}</h2>
+          <p style="font-size:0.9rem;opacity:0.85;">📅 ${esc(e?.date || "")} · ${esc(e?.time || "10:00")} &nbsp; 📍 ${esc(e?.venue || "")}</p>
+          <div class="qr-wrap">
+            <div class="qr-grid" id="passQr"></div>
+            <span class="mono">${esc(a.ticketId)} · ${esc(a.paymentId)}</span>
+          </div>
+          <div class="cut">
+            <div>
+              <small style="opacity:0.7;">${esc(t("name"))}</small>
+              <div style="font-weight:900;font-size:1.1rem;">${esc(a.name)}</div>
+            </div>
+            <div style="text-align:end;">
+              <small style="opacity:0.7;">${isPaid ? "UTR (DEMO)" : "TYPE"}</small>
+              <div class="mono">${esc(isPaid ? (a.utr || a.paymentId) : "FREE-PASS")}</div>
+            </div>
+          </div>
+          <div class="pass-actions no-print">
+            <button type="button" id="copyProofBtn" class="pri btn-sm">📋 ${t("copy")}</button>
+            <button type="button" onclick="window.print()" class="btn-sm">🖨️ ${t("print")}</button>
+          </div>
+          <button type="button" data-close class="no-print">${t("close")}</button>
+        `, true);
+
+        drawQr($("passQr"), `${a.ticketId}|${a.paymentId}|${a.email}`, 9);
+        $("copyProofBtn").onclick = () => {
+          const text = `EventHub Pass (DEMO)\nEvent: ${e?.title || "Event"}\nName: ${a.name}\nPass ID: ${a.ticketId}\nPayment: ${isPaid ? `PAID ₹${a.amountPaid} (${a.paymentId})` : "FREE PASS"}\nStatus: ${a.checkedIn ? "Checked In" : "Verified Member"}`;
+          navigator.clipboard?.writeText(text).then(() => toast("📋 Proof copied!")).catch(() => toast("Use Print Pass!"));
+        };
+      }
+
+      function addAttendee(ev, data, payRef, utr) {
+        const fee = Number(ev.fee || 0);
+        const att = {
+          id: "att-" + Date.now(),
+          ticketId: "EH-" + S.nextTicketNum++,
+          eventId: ev.id,
+          name: data.name,
+          email: data.email,
+          role: data.role || "",
+          amountPaid: fee,
+          paymentStatus: fee > 0 ? "paid" : "free",
+          paymentId: fee > 0 ? payRef : "FREE-PASS",
+          utr: fee > 0 ? utr : "",
+          checkedIn: false,
+          registeredAt: new Date().toISOString()
+        };
+        S.attendees.unshift(att);
+        save();
+        render();
+        toast(fee > 0 ? `✅ Paid & Joined! Pass ${att.ticketId}` : `🎟️ Pass ${att.ticketId} ready!`);
+        showPass(att);
+      }
+
+      function openJoin(ev) {
+        if (count(ev.id) >= Number(ev.capacity)) return toast(t("full"));
+        const isPaid = Number(ev.fee) > 0;
+        openDlg(`
+          <h3>${esc(ev.title)}</h3>
+          <small style="color:var(--muted);">📅 ${esc(ev.date)} · 📍 ${esc(ev.venue)} · <b>${price(ev.fee)}</b></small>
+          <form id="joinForm">
+            <input name="name" placeholder="${esc(t("name"))}" required maxlength="70" />
+            <input name="email" type="email" placeholder="${esc(t("email"))}" required maxlength="100" />
+            <input name="role" placeholder="${esc(t("role"))}" maxlength="80" />
+            <div id="joinErr" class="err-msg hidden"></div>
+            <button class="pri">${isPaid ? t("payJoin") : t("join")} · ${price(ev.fee)}</button>
+            <button type="button" data-close>${t("close")}</button>
+          </form>
+        `);
+        $("joinForm").onsubmit = (e) => {
+          e.preventDefault();
+          const d = Object.fromEntries(new FormData(e.target));
+          d.name = d.name.trim();
+          d.email = d.email.trim().toLowerCase();
+          if (!d.name || !d.email) return;
+          if (S.attendees.some((a) => a.eventId === ev.id && a.email.toLowerCase() === d.email)) {
+            $("joinErr").textContent = t("dup");
+            $("joinErr").classList.remove("hidden");
+            return;
+          }
+          if (!isPaid) return addAttendee(ev, d, "FREE-PASS", "");
+
+          // Step 2: Demo Payment QR screen
+          const payRef = "PAY-" + Math.floor(100000 + Math.random() * 899999);
+          const demoUtr = "UTR" + Math.floor(10000000 + Math.random() * 89999999);
+          openDlg(`
+            <h3>💳 ₹${Number(ev.fee).toLocaleString("en-IN")} — ${esc(ev.title)}</h3>
+            <div class="err-msg" style="background:var(--amber-soft);color:var(--amber);border-color:var(--amber);">⚠️ ${esc(t("demo"))}</div>
+            <div class="qr-wrap">
+              <div class="qr-grid" id="payQr"></div>
+              <span class="qr-stamp">DEMO QR</span>
+              <small style="font-weight:800;">${esc(t("scanQr"))}</small>
+              <span class="mono">eventhub-demo@upi · ${payRef}</span>
+            </div>
+            <input id="utrBox" value="${demoUtr}" aria-label="Demo UTR Reference" />
+            <button class="btn-green" id="confirmPayBtn">✅ ${t("pay")} (₹${Number(ev.fee).toLocaleString("en-IN")})</button>
+            <button type="button" data-close>${t("close")}</button>
+          `);
+          drawQr($("payQr"), `DEMO|${ev.id}|${ev.fee}|${payRef}`, 11);
+          $("confirmPayBtn").onclick = () => {
+            $("confirmPayBtn").disabled = true;
+            $("confirmPayBtn").textContent = "⏳ Verifying...";
+            const utrVal = $("utrBox").value.trim() || demoUtr;
+            setTimeout(() => addAttendee(ev, d, payRef, utrVal), 750);
+          };
+        };
+      }
+
+      function openEventForm(existing = null) {
+        const ev = existing || { title: "", venue: "", date: "2027-02-15", time: "10:00", fee: 0, capacity: 60 };
+        openDlg(`
+          <h3>${existing ? t("edit") : t("new")}</h3>
+          <form id="evForm">
+            <input name="title" placeholder="${esc(t("title"))}" value="${esc(ev.title)}" required maxlength="80" />
+            <input name="venue" placeholder="${esc(t("venue"))}" value="${esc(ev.venue)}" required maxlength="100" />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <input name="date" type="date" value="${esc(ev.date)}" required />
+              <input name="time" type="time" value="${esc(ev.time || "10:00")}" required />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <input name="fee" type="number" min="0" placeholder="${esc(t("fee"))}" value="${+ev.fee}" required />
+              <input name="cap" type="number" min="1" placeholder="${esc(t("cap"))}" value="${+ev.capacity}" required />
+            </div>
+            <button class="pri">${t("save")}</button>
+            <button type="button" data-close>${t("close")}</button>
+          </form>
+        `);
+        $("evForm").onsubmit = (e) => {
+          e.preventDefault();
+          const d = Object.fromEntries(new FormData(e.target));
+          if (existing) {
+            Object.assign(existing, { title: d.title.trim(), venue: d.venue.trim(), date: d.date, time: d.time, fee: +d.fee, capacity: Math.max(count(existing.id), +d.cap) });
+            toast("✨ Event updated!");
+          } else {
+            S.events.push({ id: "ev-" + Date.now(), title: d.title.trim(), venue: d.venue.trim(), date: d.date, time: d.time, fee: +d.fee, capacity: +d.cap, category: "Workshop", description: "" });
+            toast("🎉 Event created!");
+          }
+          save();
+          render();
+          $("dlg").close();
+        };
+      }
+
+      // Wire events
+      $("openAppBtn").onclick = openApp;
+      $("introBtn").onclick = openLanding;
+      $("backLandingBtn").onclick = openLanding;
+      $("newEventBtn").onclick = () => openEventForm(null);
+      $("themeBtn").onclick = () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+      const handleLang = (val) => {
+        lang = val;
+        try { localStorage.setItem(LANG_KEY, lang); } catch {}
+        render();
+      };
+      $("lang").onchange = (e) => handleLang(e.target.value);
+      $("landingLang").onchange = (e) => handleLang(e.target.value);
+
+      $("resetBtn").onclick = () => {
+        if (!confirm("Reset demo events and members?")) return;
+        S = clone(DEFAULT_STATE);
+        save();
+        render();
+        toast("↻ Demo data restored!");
+      };
+
+      $("exportBtn").onclick = () => {
+        if (!S.attendees.length) return toast("No members to export.");
+        const escCsv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const lines = [
+          ["Pass ID", "Name", "Email", "Event", "Payment Status", "Amount (INR)", "Payment ID", "UTR", "Checked In"].join(","),
+          ...S.attendees.map((a) => {
+            const ev = S.events.find((e) => e.id === a.eventId);
+            return [a.ticketId, a.name, a.email, ev?.title || "Event", a.paymentStatus.toUpperCase(), a.amountPaid || 0, a.paymentId || "", a.utr || "", a.checkedIn ? "YES" : "NO"].map(escCsv).join(",");
+          })
+        ];
+        const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" }));
+        const link = document.createElement("a");
+        link.href = url; link.download = "eventhub-passes.csv"; link.click();
+        URL.revokeObjectURL(url);
+        toast("⬇ CSV exported!");
+      };
+
+      $("tabSwitch").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-view]");
+        if (!b) return;
+        activeView = b.dataset.view;
+        render();
+      });
+
+      $("feeFilter").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-fee]");
+        if (!b) return;
+        feeFilter = b.dataset.fee;
+        render();
+      });
+
+      $("searchInput").addEventListener("input", render);
+      $("memberSearch").addEventListener("input", render);
+
+      $("appView").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        const { join: j, edit: ed, del: dl, pass: p, in: ci, rm } = btn.dataset;
+        if (j) { const ev = S.events.find((x) => x.id === j); if (ev) openJoin(ev); }
+        if (ed) { const ev = S.events.find((x) => x.id === ed); if (ev) openEventForm(ev); }
+        if (dl) {
+          const ev = S.events.find((x) => x.id === dl);
+          if (!ev || !confirm(`Delete "${ev.title}"?`)) return;
+          S.events = S.events.filter((x) => x.id !== dl);
+          S.attendees = S.attendees.filter((a) => a.eventId !== dl);
+          save(); render(); toast("Event deleted.");
+        }
+        if (p) { const a = S.attendees.find((x) => x.id === p); if (a) showPass(a); }
+        if (ci) {
+          const a = S.attendees.find((x) => x.id === ci);
+          if (!a) return;
+          a.checkedIn = !a.checkedIn;
+          save(); render();
+          toast(a.checkedIn ? `✅ ${a.name} checked in!` : "Check-in undone.");
+        }
+        if (rm) {
+          const a = S.attendees.find((x) => x.id === rm);
+          if (!a || !confirm(`Remove ${a.name}?`)) return;
+          S.attendees = S.attendees.filter((x) => x.id !== rm);
+          save(); render(); toast("Member removed.");
+        }
+      });
+
+      render();
+      if (location.hash === "#home") openApp();
+    })();
+  </script>
+</body>
+</html>
